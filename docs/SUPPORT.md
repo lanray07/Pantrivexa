@@ -1,6 +1,6 @@
 # Pantrivexa support
 
-Prepared for publisher review, 27 November 2026. Public support contact: **banksmi@mail.com**.
+Publisher: **Lanray**. Updated 27 November 2026. Public support contact: **banksmi@mail.com**.
 
 Pantrivexa helps organise food records and dates. It does not determine whether food is safe. Follow package instructions and relevant food-safety guidance.
 
@@ -15,7 +15,9 @@ Email the app version, device model and a short description of the problem. Do n
 - **Why is a reminder late?** Reminder scheduling is approximate and depends on permissions, battery settings and background restrictions. It is not a safety alarm.
 - **Can a barcode set the expiry date?** No. Enter the date from the specific package yourself.
 - **Can I recover a backup password?** No. Keep the password securely and retain a usable backup.
-- **Can I buy Premium?** Purchasing is disabled in the current development candidate until store configuration, verified entitlements and sandbox testing are complete.
+- **How does Premium work?** Premium is an optional one-time Amazon in-app purchase. The purchase screen shows Amazon's current local price. No subscription or automatic renewal is offered. Availability depends on your store account, region and connectivity.
+- **How do I restore Premium?** Use **Restore purchases** with the Amazon account that bought it. A connection to Amazon and the receipt-verification service is needed. Verification is cached securely for up to 24 hours; access can require a fresh online check after that. An unavailable verification service does not remove your food records.
+- **What if a purchase fails?** Check connectivity and your Amazon account, then try restoration before buying again. For help, send the app version, device model and the **PVX-…** reference shown under **More → Privacy & data**, if available. Never send payment credentials. Refund and purchase-history requests follow Amazon's processes.
 - **How do I remove my records?** See [data deletion](DATA_DELETION.md).
 
-The application is a development candidate. Production signing, store verification, language review and broader device checks remain required. This support document is not store approval.
+Text entry and offline inventory remain available when optional voice or network services are unavailable. Store availability is determined by Amazon's review and supported-device listings.
