@@ -1,10 +1,10 @@
 # Pantrivexa privacy information
 
-Prepared 27 November 2026 for Pantrivexa 0.2.0. This file is a proposed public policy and requires publisher review before publication. It does not claim legal compliance or change the release status.
+Effective 27 November 2026. Publisher and controller: **Lanray**.
 
 ## Contact
 
-For privacy, support or deletion questions, contact the Pantrivexa developer at **banksmi@mail.com**. Do not post food records, photographs, passwords or other private information in a public GitHub issue. The publisher must confirm its legal identity and any jurisdiction-specific contact requirements before public release.
+For privacy, support or deletion questions, contact **banksmi@mail.com**. Do not post food records, photographs, passwords or other private information in a public GitHub issue.
 
 ## Information stored on your device
 
@@ -18,9 +18,13 @@ Camera and microphone permissions are requested when you choose the correspondin
 
 With your consent, barcode lookup sends the approved barcode to Open Food Facts over HTTPS. It does not send your photographs, household names, food dates or inventory. Product results are cached locally for up to 24 hours and require review. They do not establish expiry dates or food safety.
 
-Online meal suggestions are disabled in the default build. A future configured HTTPS gateway would receive only eligible ingredient IDs, names and categories after consent. The operator must identify that gateway and its downstream processors before enabling it. Offline meal templates do not require this service.
+Online AI meal suggestions are disabled in this release. Offline meal templates run on your device.
 
-Amazon product and purchase-restoration requests communicate with Amazon and use Amazon's store identity and purchase information. Inventory is not sent as part of these requests. Purchase activation remains disabled in this development version pending receipt verification and store testing.
+Optional Premium purchases, product prices and restoration communicate with Amazon under Amazon's privacy terms. Payment details are handled by Amazon; Pantrivexa does not receive your card details. To verify a purchase or restoration, the app sends Amazon's user identifier, receipt identifier, a random installation identifier and a one-use random request value over HTTPS to Pantrivexa's receipt service, hosted by Cloudflare Workers. That service checks the receipt with Amazon and returns a signed entitlement. Inventory, photographs, shopping lists and household names are not sent to this service.
+
+The receipt service stores SHA-256 hashes of the receipt and Amazon user identifiers, the product identifier, entitlement status, verification time and test/production status in a dedicated Cloudflare D1 database configured in the EU. Raw Amazon identifiers are used during verification but are not stored in that database. The installation identifier and request value are not stored there. A short-lived hash of the connecting IP address supports rate limiting. Cloudflare necessarily processes network information to provide hosting and security; its infrastructure and Amazon's services may process information outside your country. Hosting, Amazon, your chosen speech service and your email provider operate under their own privacy terms. We do not sell your information or use it for advertising.
+
+Local storage supports the features you choose. Optional barcode lookup and voice use follow your in-app choices and device permissions. Purchase verification is necessary to provide the optional purchase and prevent misuse; support correspondence is used to respond to your request. Where applicable, these activities rely on performance of the requested service, consent for optional features, and legitimate interests in security and support. You can turn off optional services in settings; withdrawing a choice does not undo earlier processing.
 
 ## Exports and encrypted backups
 
@@ -32,7 +36,11 @@ Password-protected portable backups encrypt included households, records, remind
 
 Records stay on your device until you edit or delete them. In Pantrivexa, open **More → Privacy & data → Delete all local data**, then confirm. This removes local households, food records, history, shopping information, preferences, private attachments and the product cache. Uninstalling also removes private app data. Exported copies and backups must be deleted separately from their chosen destinations. A device-level or forensic erasure guarantee is not provided.
 
-There is no Pantrivexa server inventory or cloud account to delete. A support email may itself be retained by the email provider and the developer to respond to your request. Please send only the information needed for support. Questions about access, correction or deletion can be sent to banksmi@mail.com. Applicable rights depend on your location and require publisher review before release.
+There is no Pantrivexa server inventory or cloud account. Purchase-verification records are automatically removed after 180 days without verification when inactive, or after 730 days without verification in all cases. Expired rate-limit hashes are cleared by a job scheduled every ten minutes. Cloudflare's infrastructure retention is governed by its own terms. An active purchase can create a new verification record when restored or checked again.
+
+For deletion of a purchase-verification record, copy the **PVX-…** purchase support reference from **More → Privacy & data** before deleting local data and email it to banksmi@mail.com. We may ask for enough information to verify your request. This reference identifies the hashed receipt record, not payment details. Deletion of our verification record does not refund or erase Amazon's purchase history. See [data deletion](DATA_DELETION.md).
+
+Support correspondence is retained as needed to resolve your request and meet applicable obligations; you can request its deletion. Email providers may retain copies under their own policies. Depending on your location, you may have rights of access, correction, deletion, restriction, objection or portability, withdrawal of consent, and complaint to your local data-protection authority. Contact banksmi@mail.com to exercise applicable rights. We will explain any identification requirement or lawful reason that prevents a request from being fulfilled.
 
 ## Device security and intended audience
 
@@ -40,4 +48,4 @@ Optional app lock uses the device's credential confirmation screen. Its availabi
 
 ## Changes
 
-The publisher must review this information whenever data flows change and update the effective date when a public policy is approved. No new network service should be enabled without updating the disclosures.
+We will update this page and its effective date when our data practices change. Review this page before using a newly introduced optional network service.
